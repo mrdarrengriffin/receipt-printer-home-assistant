@@ -1,0 +1,224 @@
+print:
+  name: Print Text
+  description: Print text to the receipt printer with optional formatting
+  fields:
+    device_id:
+      name: Device
+      description: The receipt printer device to use (optional if only one printer configured)
+      required: false
+      selector:
+        device:
+          integration: receipt_printer
+    text:
+      name: Text
+      description: The text to print
+      required: true
+      example: "Hello, World!"
+      selector:
+        text:
+          multiline: true
+    align:
+      name: Alignment
+      description: Text alignment
+      required: false
+      default: left
+      selector:
+        select:
+          options:
+            - label: Left
+              value: left
+            - label: Center
+              value: center
+            - label: Right
+              value: right
+    bold:
+      name: Bold
+      description: Print text in bold
+      required: false
+      default: false
+      selector:
+        boolean:
+    underline:
+      name: Underline
+      description: Print text with underline
+      required: false
+      default: false
+      selector:
+        boolean:
+    text_size:
+      name: Text Size
+      description: Size of the printed text
+      required: false
+      default: normal
+      selector:
+        select:
+          options:
+            - label: Normal
+              value: normal
+            - label: Double Height
+              value: double_height
+            - label: Double Width
+              value: double_width
+            - label: Double (Height & Width)
+              value: double
+
+print_template:
+  name: Print Template
+  description: Print text using a Jinja2 template with variables
+  fields:
+    device_id:
+      name: Device
+      description: The receipt printer device to use (optional if only one printer configured)
+      required: false
+      selector:
+        device:
+          integration: receipt_printer
+    template:
+      name: Template
+      description: Jinja2 template for the text to print
+      required: true
+      example: |
+        Order #{{ order_id }}
+        {{ items | join('\n') }}
+        Total: ${{ total }}
+      selector:
+        text:
+          multiline: true
+    variables:
+      name: Variables
+      description: Variables to pass to the template
+      required: false
+      default: {}
+      example:
+        order_id: 12345
+        items:
+          - Coffee - $4.50
+          - Muffin - $3.00
+        total: 7.50
+      selector:
+        object:
+
+print_qr:
+  name: Print QR Code
+  description: Print a QR code
+  fields:
+    device_id:
+      name: Device
+      description: The receipt printer device to use (optional if only one printer configured)
+      required: false
+      selector:
+        device:
+          integration: receipt_printer
+    data:
+      name: Data
+      description: The data to encode in the QR code
+      required: true
+      example: "https://www.home-assistant.io"
+      selector:
+        text:
+    size:
+      name: Size
+      description: Size of the QR code (1-16)
+      required: false
+      default: 8
+      selector:
+        number:
+          min: 1
+          max: 16
+          mode: slider
+
+print_barcode:
+  name: Print Barcode
+  description: Print a barcode in various formats
+  fields:
+    device_id:
+      name: Device
+      description: The receipt printer device to use (optional if only one printer configured)
+      required: false
+      selector:
+        device:
+          integration: receipt_printer
+    data:
+      name: Data
+      description: The data to encode in the barcode
+      required: true
+      example: "123456789012"
+      selector:
+        text:
+    barcode_type:
+      name: Barcode Type
+      description: The type of barcode to print
+      required: false
+      default: CODE128
+      selector:
+        select:
+          options:
+            - UPC-A
+            - UPC-E
+            - EAN13
+            - EAN8
+            - CODE39
+            - ITF
+            - CODABAR
+            - CODE93
+            - CODE128
+
+print_image:
+  name: Print Image
+  description: Print an image from a local path or URL
+  fields:
+    device_id:
+      name: Device
+      description: The receipt printer device to use (optional if only one printer configured)
+      required: false
+      selector:
+        device:
+          integration: receipt_printer
+    image_path:
+      name: Image Path
+      description: Local file path to the image
+      required: false
+      example: "/config/www/logo.png"
+      selector:
+        text:
+    image_url:
+      name: Image URL
+      description: URL to download the image from
+      required: false
+      example: "https://example.com/logo.png"
+      selector:
+        text:
+
+cut:
+  name: Cut Paper
+  description: Cut the receipt paper
+  fields:
+    device_id:
+      name: Device
+      description: The receipt printer device to use (optional if only one printer configured)
+      required: false
+      selector:
+        device:
+          integration: receipt_printer
+
+feed:
+  name: Feed Paper
+  description: Feed paper through the printer
+  fields:
+    device_id:
+      name: Device
+      description: The receipt printer device to use (optional if only one printer configured)
+      required: false
+      selector:
+        device:
+          integration: receipt_printer
+    lines:
+      name: Lines
+      description: Number of lines to feed
+      required: false
+      default: 3
+      selector:
+        number:
+          min: 1
+          max: 20
+          mode: slider
